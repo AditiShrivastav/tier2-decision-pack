@@ -100,11 +100,12 @@ def main():
         print("NOTE: duplicate district_id in digital table; join keeps them as read.")
 
     R["economy_rows"] = len(eco)
-    R["economy_only_rows"] = int((~eco["district_id"].isin(dem["district_id"])).sum())
+    economy_only = int((~eco["district_id"].isin(dem["district_id"])).sum())
 
     # (6) inner join on district_id
     m = dem.merge(eco, on="district_id", how="inner")
     R["inner_merge_rows"] = len(m)
+    R["economy_only_rows"] = economy_only
 
     # (7) drop zero 2021 population
     m = m[m["population_2021"] != 0].copy()
